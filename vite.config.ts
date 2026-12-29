@@ -1,0 +1,26 @@
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+import { fileURLToPath, URL } from 'node:url'
+import { defineConfig } from 'vite'
+
+/** The booking service on this computer. A hosted site sets VITE_API_BASE instead. */
+const proxy = {
+  '/api': {
+    target: process.env.API_TARGET ?? 'http://localhost:8080',
+    changeOrigin: true,
+    rewrite: (path: string) => path.replace(/^\/api/, '/public'),
+  },
+}
+
+export default defineConfig({
+  server: { proxy },
+  preview: { proxy },
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
+  build: {
+    // Three.js is loaded on demand in a chunk of its own and is about 700 kB.
+    chunkSizeWarningLimit: 750,
+  },
+})

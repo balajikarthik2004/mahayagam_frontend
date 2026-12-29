@@ -1,0 +1,242 @@
+/* PASSES: three passes, cut like tickets: an emblem, the name and price above a perforation, what it includes below.
+   Shiva's trishul stands in gold behind the one we recommend, its shaft going down into the dark behind the glass */
+@property --gl {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.passes {
+  position: relative;
+  overflow-x: clip;
+  padding: clamp(110px, 15vh, 170px) var(--spacing-gutter) clamp(80px, 11vh, 130px);
+}
+
+.pt-top.flat,
+.flat :is(.passes-head, .pass) {
+  transform: none !important;
+} /* while the engine measures the layout */
+.pass-stage {
+  position: relative;
+  isolation: isolate;
+  max-width: 1560px;
+  margin-top: clamp(90px, 12vh, 140px);
+}
+.pass-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+.pass-trishul {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+.pass-trishul canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask: linear-gradient(#000 62%, transparent 96%);
+  mask: linear-gradient(#000 62%, transparent 96%);
+}
+.pass-trishul i {
+  position: absolute;
+  left: -45%;
+  right: -45%;
+  top: -12%;
+  height: 88%;
+  opacity: 0;
+  background: radial-gradient(
+    closest-side,
+    rgba(242, 200, 120, 0.26),
+    rgba(120, 120, 230, 0.12) 46%,
+    transparent
+  );
+}
+.pass-trishul b {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 4%;
+  height: 58%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pass {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  --lc: 176, 194, 240;
+  --rim: rgba(214, 224, 240, 0.13);
+  --rim-hi: rgba(226, 234, 248, 0.34);
+  transition: --gl 0.7s var(--ease-soft);
+}
+.pass:hover {
+  --gl: 1;
+}
+.pass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      300px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(var(--lc), calc(0.05 + var(--gl) * 0.09)),
+      transparent 70%
+    ),
+    linear-gradient(180deg, rgba(18, 24, 49, 0.8), rgba(6, 9, 22, 0.9) 64%);
+  box-shadow: 0 50px 100px -56px rgba(0, 0, 0, 0.95);
+}
+.pass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    162deg,
+    var(--rim-hi),
+    var(--rim) 34%,
+    rgba(214, 224, 240, 0.05) 66%,
+    var(--rim)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: calc(0.8 + var(--gl) * 0.2);
+}
+.pass.feat {
+  --lc: 242, 211, 139;
+  --rim: rgba(242, 211, 139, 0.46);
+  --rim-hi: rgba(250, 236, 200, 0.95);
+}
+.pass.feat::before {
+  background:
+    radial-gradient(
+      300px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(var(--lc), calc(0.04 + var(--gl) * 0.08)),
+      transparent 70%
+    ),
+    radial-gradient(90% 44% at 50% 0%, rgba(242, 211, 139, 0.1), transparent 72%),
+    linear-gradient(180deg, rgba(27, 26, 47, 0.82), rgba(8, 10, 24, 0.91) 64%);
+  box-shadow:
+    0 0 100px -36px rgba(242, 211, 139, 0.32),
+    0 50px 100px -56px rgba(0, 0, 0, 0.95);
+}
+.pass .tag {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 34px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 6px 15px 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1b1b2e, #0b0d1b);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 211, 139, 0.62),
+    0 8px 24px -8px rgba(0, 0, 0, 0.9);
+  color: #f2d38b;
+  font: 500 13px/1.2 var(--font-sans);
+  letter-spacing: 0.04em;
+}
+.pass .tag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: #f2d38b;
+  box-shadow: 0 0 8px rgba(242, 211, 139, 0.9);
+}
+.pass-top {
+  position: relative;
+  padding: 40px 34px 30px;
+}
+.pass-top::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 2px; /* the perforation */
+  background: radial-gradient(circle, rgba(242, 211, 139, 0.42) 0.85px, transparent 1.25px) 0
+    50%/8px 2px repeat-x;
+}
+.pass-ico {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 0 22px -4px;
+  fill: none;
+  stroke: #e6c483;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(242, 211, 139, 0.32));
+}
+.pass .amt {
+  background: linear-gradient(
+      100deg,
+      #f8e9c4 0%,
+      #e2bd74 30%,
+      #fff5dc 50%,
+      #c9994a 74%,
+      #efd08c 100%
+    )
+    0 0/220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 1.8s var(--ease-soft);
+}
+.pass:hover .amt {
+  background-position: 100% 0;
+} /* the gold catches the light */
+.pass li {
+  position: relative;
+}
+.pass li::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 0.36em;
+  width: 15px;
+  height: 15px;
+  background: #e6c483;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.6l3.1 3.1L13 4.8' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.6l3.1 3.1L13 4.8' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+@media (max-width: 900px) {
+  .pass-stage {
+    max-width: 520px;
+    margin: 300px 0 0;
+  } /* room above the Rudra pass for the trishul */
+  .pass-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pass.feat {
+    order: -1;
+  }
+  .pass-top {
+    padding: 34px 26px 26px;
+  }
+  .pass .tag {
+    left: 26px;
+  }
+}

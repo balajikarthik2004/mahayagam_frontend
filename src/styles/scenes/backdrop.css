@@ -1,0 +1,164 @@
+/* behind everything after the film: black, with a few slow motes of light */
+#sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+#sky.on {
+  opacity: 1;
+}
+/* deep blue light pooled in the dark, drifting very slowly; a vignette and fine grain keep it soft */
+#aura {
+  position: fixed;
+  inset: -12%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.4s var(--ease-soft);
+  background:
+    radial-gradient(
+      ellipse 42% 38% at 74% 52%,
+      rgba(38, 92, 206, 0.26),
+      rgba(20, 56, 140, 0.12) 48%,
+      rgba(14, 42, 92, 0) 74%
+    ),
+    radial-gradient(ellipse 40% 34% at 18% 24%, rgba(14, 42, 92, 0.42), rgba(14, 42, 92, 0) 70%),
+    radial-gradient(ellipse 70% 30% at 50% 104%, rgba(22, 60, 150, 0.3), rgba(22, 60, 150, 0) 72%);
+  animation: aura 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+#aura::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 50%,
+    rgba(3, 6, 15, 0) 55%,
+    rgba(1, 2, 6, 0.62) 100%
+  );
+}
+#aura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .7 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#sky.on ~ #aura {
+  opacity: 1;
+}
+#sky:not(.on) ~ #aura,
+.calm #aura {
+  animation-play-state: paused;
+} /* drifts only while the page is in use */
+@media (max-aspect-ratio: 9/10) {
+  /* on tall screens the pools widen, so they read as light rather than stripes */
+  #aura {
+    background:
+      radial-gradient(
+        ellipse 95% 30% at 68% 47%,
+        rgba(38, 92, 206, 0.26),
+        rgba(20, 56, 140, 0.12) 48%,
+        rgba(14, 42, 92, 0) 74%
+      ),
+      radial-gradient(ellipse 90% 24% at 22% 18%, rgba(14, 42, 92, 0.42), rgba(14, 42, 92, 0) 70%),
+      radial-gradient(
+        ellipse 130% 22% at 50% 104%,
+        rgba(22, 60, 150, 0.3),
+        rgba(22, 60, 150, 0) 72%
+      );
+  }
+  #aura::before {
+    background: radial-gradient(
+      ellipse 85% 62% at 50% 50%,
+      rgba(3, 6, 15, 0) 55%,
+      rgba(1, 2, 6, 0.62) 100%
+    );
+  }
+}
+@keyframes aura {
+  0% {
+    transform: translate3d(-2.5%, 1.5%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1%, -1%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(3%, -2%, 0) scale(1.02);
+  }
+}
+/* THE LAST WATCH: partners, questions, dawn. One sky runs through all three: Shiva's crescent gathers out of the stars
+   over the partners, sets through the questions while the first light rises, then goes down behind the gopuram as a
+   stream of gold, and the sun comes up out of it. The page ends on the ground the temple stands on */
+#predawn {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 95% 52% at 50% 108%,
+    rgba(70, 76, 156, 0.42),
+    rgba(36, 50, 120, 0.2) 48%,
+    rgba(14, 42, 92, 0) 76%
+  );
+}
+#moon {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+/* the sky is fixed behind everything, so the moon and the sun stand between it and the temple */
+#dawnsky {
+  position: fixed;
+  inset: 0 0 4px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background:
+    url(/img/dawn/clouds.webp) 50% 70% / max(100%, 900px) 62% no-repeat,
+    linear-gradient(
+      180deg,
+      #141c49 0%,
+      #3a3372 26%,
+      #8a4c80 47%,
+      #d9745f 66%,
+      #f6ae62 82%,
+      #ffd792 100%
+    );
+}
+#dawnsky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 16, 48, 0.72),
+    rgba(14, 16, 48, 0.4) 26%,
+    rgba(14, 16, 48, 0) 48%
+  );
+}
+@media (max-width: 560px) {
+  #dawnsky::after {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 16, 48, 0.6),
+      rgba(14, 16, 48, 0.25) 40%,
+      rgba(14, 16, 48, 0) 56%
+    );
+  }
+}
+html:not(.scrub) #predawn {
+  display: none;
+}

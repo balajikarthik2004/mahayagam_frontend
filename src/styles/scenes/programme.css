@@ -1,0 +1,457 @@
+/* PROGRAMME: a journey through the night. The moon is drawn across the sky from 6 PM to 6 AM, and each event lights up as it gets there */
+.night {
+  position: relative;
+}
+.scrub .night {
+  margin-top: -180vh;
+} /* it waits beneath the pictures, and holds still for a moment once they have gone */
+.scrub .night::after {
+  content: '';
+  display: block;
+  height: 308vh;
+} /* 26vh of scroll for each step from event to event */
+html:not(.scrub) .by-scroll {
+  display: none;
+}
+.night-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(66px + clamp(12px, 3.4vh, 40px)) var(--spacing-gutter) 0;
+  text-align: center;
+  overflow: hidden;
+}
+.scrub .night-stage {
+  position: sticky;
+  top: 0;
+}
+.nt-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 16% 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 16% 80%, transparent);
+}
+.nt-sky i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.nt-sky .dusk {
+  background:
+    radial-gradient(
+      70% 55% at 4% 92%,
+      rgba(236, 128, 66, 0.5),
+      rgba(150, 62, 92, 0.26) 45%,
+      transparent
+    ),
+    linear-gradient(180deg, rgba(24, 26, 74, 0.5), rgba(70, 38, 92, 0.45));
+}
+.nt-sky .deep {
+  background: radial-gradient(60% 60% at 50% 30%, rgba(38, 74, 170, 0.36), transparent);
+}
+.nt-sky .dawn-l {
+  background:
+    radial-gradient(
+      70% 60% at 96% 94%,
+      rgba(255, 196, 104, 0.6),
+      rgba(226, 120, 96, 0.3) 42%,
+      transparent
+    ),
+    linear-gradient(180deg, rgba(30, 40, 104, 0.45), rgba(112, 66, 112, 0.4));
+}
+.nt-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 100%;
+  height: clamp(110px, 22vh, 210px);
+  pointer-events: none;
+}
+.night-head h2 {
+  font: 600 clamp(32px, min(3.4vw, 6.4vh), 60px)/1.1 var(--font-sans);
+  letter-spacing: -0.005em;
+}
+.night-head p {
+  margin-top: 8px;
+  color: #c9d2e2;
+  font-size: clamp(15px, 1.16vw, 17.5px);
+  line-height: 1.5;
+}
+.nt-path {
+  position: relative;
+  flex: none;
+  height: calc(clamp(110px, 25vh, 240px) + 128px);
+  margin-top: clamp(40px, 6.4vh, 60px);
+  touch-action: pan-y;
+}
+.nt-path svg.nt-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+}
+.nt-line path {
+  stroke: rgba(190, 204, 232, 0.28);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 8;
+}
+.nt-line .lit {
+  stroke: #f6cf82;
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 6px rgba(246, 200, 110, 0.7));
+}
+.nt-path ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nt-path li {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(10.4vw, 168px);
+  margin-left: calc(min(10.4vw, 168px) / -2);
+}
+.nt-path li button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #aeb9ce;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.4s;
+}
+.nt-ic {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin: -25px auto 24px;
+  border-radius: 50%;
+  background: #0c1230;
+  box-shadow: inset 0 0 0 1.5px rgba(176, 192, 226, 0.32);
+  transition:
+    background 0.5s,
+    box-shadow 0.5s,
+    transform 0.5s var(--ease-soft);
+}
+.nt-ic svg,
+.nt-moon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nt-path li time {
+  display: block;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.nt-path li b {
+  display: block;
+  margin-top: 2px;
+  font: 600 clamp(13px, 1vw, 16px)/1.28 var(--font-sans);
+  color: #dce3ef;
+  transition: color 0.4s;
+}
+.nt-path li small {
+  display: none;
+}
+.nt-path li.lit .nt-ic {
+  background: #2a2032;
+  color: #ffd98c;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(246, 207, 130, 0.75),
+    0 0 20px -2px rgba(246, 190, 90, 0.45);
+}
+.nt-path li button:hover .nt-ic {
+  transform: scale(1.12);
+  color: #ffe3a6;
+}
+.nt-path li button:hover b {
+  color: #fff;
+}
+.nt-path li.on time,
+.nt-path li.on b {
+  color: #fbd98c;
+}
+.nt-path button:focus-visible {
+  outline: none;
+}
+.nt-path button:focus-visible .nt-ic,
+.nt-moon:focus-visible {
+  outline: 2px solid #fbd98c;
+  outline-offset: 5px;
+}
+.nt-moon {
+  position: absolute;
+  left: -41px;
+  top: -41px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  color: #4a3414;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(196, 160, 96, 0.3) 0 9%, transparent 10%),
+    radial-gradient(circle at 26% 62%, rgba(196, 160, 96, 0.26) 0 12%, transparent 13%),
+    radial-gradient(circle at 62% 78%, rgba(196, 160, 96, 0.22) 0 7%, transparent 8%),
+    radial-gradient(circle at 36% 30%, #fffbee, #fbe7b8 55%, #e2b96c);
+  box-shadow:
+    0 0 0 9px rgba(255, 230, 170, 0.1),
+    0 0 46px 8px rgba(255, 214, 140, 0.42);
+}
+.nt-moon svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.9;
+  transition: opacity 0.2s;
+}
+.nt-moon::before,
+.nt-moon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: solid #fbd98c;
+  border-width: 2px 2px 0 0;
+  margin-top: -5px;
+  animation: ntHint 1.8s ease-in-out infinite;
+}
+.nt-moon::before {
+  left: -30px;
+  rotate: -135deg;
+}
+.nt-moon::after {
+  right: -30px;
+  rotate: 45deg;
+}
+@keyframes ntHint {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.nt-moon.held {
+  cursor: grabbing;
+}
+.touched .nt-moon::before,
+.touched .nt-moon::after {
+  display: none;
+}
+.nt-now {
+  position: relative;
+  width: min(680px, 46vw);
+  margin: calc(clamp(110px, 25vh, 240px) * -0.45) auto 0;
+  min-height: clamp(150px, 23vh, 200px);
+}
+.nt-now time {
+  display: block;
+  font: 600 clamp(40px, min(4.6vw, 8.4vh), 80px)/1 var(--font-sans);
+  color: #fff;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.nt-now h3 {
+  margin: 10px 0 0;
+  font: 600 clamp(20px, min(1.9vw, 3.5vh), 32px)/1.2 var(--font-sans);
+  color: #fbd98c;
+  text-wrap: balance;
+}
+.nt-now p {
+  margin: 8px auto 0;
+  max-width: 30em;
+  color: #d5ddea;
+  font-size: clamp(15px, 1.16vw, 18px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.nt-now.new > * {
+  animation: ntNew 0.6s var(--ease-soft) both;
+}
+.nt-now.new h3 {
+  animation-delay: 0.06s;
+}
+.nt-now.new p {
+  animation-delay: 0.12s;
+}
+@keyframes ntNew {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.nt-note {
+  margin: auto 0 0;
+  padding: 14px 0 18px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #b4c0d4;
+}
+.scrub .nt-path,
+.scrub .nt-now,
+.scrub .nt-note,
+.scrub .nt-sky,
+.scrub .nt-wave {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-soft);
+}
+.scrub .night-stage.in :is(.nt-path, .nt-now, .nt-note, .nt-sky, .nt-wave) {
+  opacity: 1;
+}
+.scrub .night-stage:not(.in) {
+  pointer-events: none;
+}
+@media (min-width: 821px) and (max-height: 700px) {
+  .nt-now p {
+    margin-top: 4px;
+  }
+  .nt-now h3 {
+    margin-top: 4px;
+  }
+  .nt-note {
+    padding: 4px 0 8px;
+  }
+}
+@media (max-width: 820px), (max-aspect-ratio: 9/10) {
+  /* on a phone the moon travels down the night */
+  .scrub .night > .anchor {
+    top: 96vh;
+  }
+  .scrub .night::after {
+    height: 340vh;
+  }
+  .night-stage {
+    padding: 128px 16px 0;
+    text-align: left;
+  }
+  .night-head h2 {
+    font-size: min(8.06vw, 37px);
+  }
+  .night-head p {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  .nt-path {
+    height: auto;
+    margin-top: 18px;
+  }
+  .nt-path li {
+    position: relative;
+    width: auto;
+    margin: 0;
+  }
+  .nt-path li button {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    min-height: 58px;
+    padding: 4px 0 4px 66px;
+    text-align: left;
+  }
+  .nt-ic {
+    position: absolute;
+    left: 6px;
+    top: 7px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+  .nt-ic svg {
+    width: 23px;
+    height: 23px;
+  }
+  .nt-path li b {
+    margin: 0;
+    font-size: 16px;
+  }
+  .nt-path li small {
+    display: grid;
+    grid-column: 1/-1;
+    grid-template-rows: 0fr;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: #cbd4e4;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.4s var(--ease-soft),
+      opacity 0.4s;
+  }
+  .nt-path li small span {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .nt-path li.on small {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    padding-bottom: 6px;
+  }
+  .nt-moon {
+    left: -30px;
+    top: -30px;
+    width: 60px;
+    height: 60px;
+  }
+  .nt-moon svg {
+    width: 28px;
+    height: 28px;
+  }
+  .nt-moon::before,
+  .nt-moon::after {
+    left: 50%;
+    right: auto;
+    margin-left: -5px;
+  }
+  .nt-moon::before {
+    top: -10px;
+    rotate: -45deg;
+  }
+  .nt-moon::after {
+    top: auto;
+    bottom: -10px;
+    rotate: 135deg;
+  }
+  .nt-now {
+    display: none;
+  }
+  .nt-note {
+    padding: 14px 0 84px;
+  }
+  .nt-wave {
+    height: 90px;
+  }
+}
+
+.scrub .night > .anchor {
+  position: absolute;
+  left: 0;
+  top: 96vh;
+}

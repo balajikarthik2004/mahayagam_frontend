@@ -1,0 +1,26 @@
+/*
+ * Mahayagam 2.0
+ *   IDEA    the hero is one continuous shot: his eyes are closed, they open as you scroll, and the camera
+ *           pulls back to Shiva in meditation among the stars. Fine ash drifts in front, and parts around the cursor.
+ *   RULE    one powerful image, quiet type, nothing decorative
+ *
+ * Layout, spacing and type are Tailwind utilities in the components. The files in `scenes/` hold what utilities
+ * cannot say well: the pinned scenes, layered light, masks and the states the engine switches on.
+ */
+@import 'tailwindcss';
+@import './theme.css';
+@import './variants.css';
+@import './base.css' layer(base);
+@import './scenes/backdrop.css' layer(components);
+@import './scenes/hero.css' layer(components);
+@import './scenes/meet.css' layer(components);
+@import './scenes/countdown.css' layer(components);
+@import './scenes/programme.css' layer(components);
+@import './scenes/ways.css' layer(components);
+@import './scenes/passes.css' layer(components);
+@import './scenes/ticket.css' layer(components);
+@import './scenes/layers.css' layer(components);
+@import './scenes/partners.css' layer(components);
+@import './scenes/faq.css' layer(components);
+@import './scenes/dawn.css' layer(components);
+@import './scenes/reveal.css' layer(components);

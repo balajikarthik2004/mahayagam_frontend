@@ -1,0 +1,26 @@
+/* What changes with every step of the scroll gets a layer of its own. The graphics card then fades or moves it as it
+   is; without this, the browser paints it again each time, and the whole scene around it. Nothing here changes how the
+   page looks. Keep the list short: every layer takes memory. */
+.scrub .ways-sky i,
+.scrub .nt-sky i,
+.scrub .shade,
+.scrub .d-scene,
+.scrub .d-day,
+.scrub #predawn,
+.scrub #dawnsky {
+  will-change: opacity;
+}
+.scrub #prog,
+.scrub .nt-line,
+.scrub .nt-moon,
+.scrub .d-temple,
+.scrub .meet-stage .s3 {
+  will-change: transform;
+}
+.scrub .mala,
+.scrub .rest,
+.scrub .count-stage .when,
+.scrub .ways-head,
+.scrub .ways-side > * {
+  will-change: transform, opacity;
+}

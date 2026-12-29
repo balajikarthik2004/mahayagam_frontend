@@ -1,0 +1,64 @@
+@theme {
+  /* the night, and what is read against it */
+  --color-night: #03060f;
+  --color-ash: #eef2f8;
+  --color-silver: #a9b6cb;
+  --color-mist: #d3dae7;
+  --color-line: rgba(238, 242, 248, 0.16);
+
+  /* gold: headings, names and marks */
+  --color-gold: #f3cf8a;
+  --color-gold-soft: #f2d38b;
+  --color-gold-line: #e6c483;
+  --color-gold-bright: #fbd98c;
+  --color-gold-pale: #f6e3b4;
+
+  /* OMG red, only on booking */
+  --color-kumkum: #e2231a;
+  --color-kumkum-bright: #ef3127;
+
+  /* Montserrat for everything */
+  --font-sans: Montserrat, system-ui, sans-serif;
+
+  /* the margin at the sides of the page: px-gutter, inset-x-gutter */
+  --spacing-gutter: max(5vw, 20px);
+
+  /* one motion language: long, soft settles */
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-through: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-fade: fade 1s both;
+  --animate-drip: drip 2.4s ease-in-out infinite;
+  --animate-tick: tick 0.5s var(--ease-soft);
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes drip {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+  @keyframes tick {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+      filter: blur(3px);
+    }
+  }
+}

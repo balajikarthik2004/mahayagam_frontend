@@ -1,0 +1,39 @@
+{
+  "maxPerBooking": 10,
+  "passes": [
+    {
+      "id": "deepam",
+      "name": "Deepam",
+      "price": 1000,
+      "includes": [
+        "Entry for the full night",
+        "All programmes",
+        "Vegetarian dinner",
+        "Morning aarti"
+      ]
+    },
+    {
+      "id": "rudra",
+      "name": "Rudra",
+      "price": 2500,
+      "includes": [
+        "Everything in Deepam",
+        "Reserved seat in the main hall",
+        "Faster entry",
+        "OMG welcome kit"
+      ],
+      "recommended": true
+    },
+    {
+      "id": "maha",
+      "name": "Maha",
+      "price": 5000,
+      "includes": [
+        "Everything in Rudra",
+        "Front seats for chanting and concerts",
+        "Private lounge and dining",
+        "Closer view of the morning aarti"
+      ]
+    }
+  ]
+}
