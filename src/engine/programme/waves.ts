@@ -27,6 +27,10 @@ export const WAVES: ((u: number, t: number) => number)[] = [
       Math.abs(S(u * 60 + t * 3)) *
       (0.5 + 0.5 * S(u * 13)) +
     0.16 * Math.abs(S(u * 29 - t * 4)), // the band: a beat
+  (u, t) =>
+    0.14 +
+    (0.52 + 0.22 * S(t * 2.2 + u * 8)) * bump(u, 0.5 + 0.32 * S(t * 1.1), 0.14) +
+    0.18 * Math.pow(Math.max(0, S(u * 22 - t * 3)), 4), // the awards: a celebration sweep
   (u, t) => {
     const c = (Math.floor(u * 13) + 0.5) / 13
     return 0.12 + (0.62 + 0.12 * S(t * 7 + c * 50)) * bump(u, c + 0.004 * S(t * 5 + c * 30), 0.018)

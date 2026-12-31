@@ -32,9 +32,9 @@ export function createWays({ topOf }: Runtime) {
       sh: clamp((w + 0.1) / 0.65, 0, 1), // light gathers to the centre and draws Him
       img: smooth(clamp((w - 0.36) / 0.36, 0, 1)), // He comes through the light
       at: clamp((w - 0.62) / 0.5, 0, 1), // and the light lets go of Him, into the night around Him
-      words: smooth(clamp((w - 1.53) / 0.22, 0, 1)), // after the dawn, the words go first
+      words: smooth(clamp((w - 1.32) / 0.18, 0, 1)), // after the dawn, the words go first
       /** then He dims from the foot up */
-      out: smooth(clamp((w - 1.59) / 0.4, 0, 1)),
+      out: smooth(clamp((w - 1.36) / 0.28, 0, 1)),
     }
   }
   return { el: waysEl, items: wayItems, wayStop, goWay, waysAt }

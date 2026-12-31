@@ -20,6 +20,13 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        // the awards page: plain HTML, with its script, styles and pictures in `public/awards`
+        awards: fileURLToPath(new URL('./awards/index.html', import.meta.url)),
+      },
+    },
     // Three.js is loaded on demand in a chunk of its own and is about 700 kB.
     chunkSizeWarningLimit: 750,
   },

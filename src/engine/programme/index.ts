@@ -17,7 +17,7 @@ export function mountProgramme({ scope, raf, topOf, reducedMotion: RM }: Runtime
   // the scroll position at which each event of the programme rests
   const nightNarrow = matchMedia('(max-width:820px),(max-aspect-ratio:9/10)'),
     eventStep = () => innerHeight * (nightNarrow.matches ? 0.3 : 0.26),
-    eventAt = (i: number) => topOf($('#night')) + innerHeight * 0.96 + i * eventStep()
+    eventAt = (i: number) => topOf($('#night')) + innerHeight * 0.18 + i * eventStep()
   const nightEl = $('#night'),
     stage = $('.night-stage', nightEl),
     head = $('.night-head', nightEl),
@@ -278,7 +278,7 @@ export function mountProgramme({ scope, raf, topOf, reducedMotion: RM }: Runtime
       .observe(nightEl)
     const look = () => {
       const x = (scrollY - topOf(nightEl)) / innerHeight,
-        v = x > (stage.classList.contains('in') ? 0.3 : 0.44)
+        v = x > (stage.classList.contains('in') ? -0.95 : -0.8)
       if (v !== stage.classList.contains('in')) {
         stage.classList.toggle('in', v)
         head.classList.toggle('in', v)

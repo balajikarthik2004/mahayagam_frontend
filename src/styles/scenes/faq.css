@@ -6,7 +6,7 @@
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   gap: 48px clamp(40px, 6vw, 120px);
   align-items: start;
-  padding: clamp(110px, 15vh, 180px) var(--spacing-gutter) clamp(80px, 12vh, 140px);
+  padding: clamp(68px, 9vh, 108px) var(--spacing-gutter) clamp(56px, 8vh, 88px);
 }
 .faq > * {
   position: relative;

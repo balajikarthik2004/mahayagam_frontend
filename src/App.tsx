@@ -5,6 +5,7 @@ import { ScrollControls } from '@/components/layout/ScrollControls'
 import { PASSES, type PassId } from '@/data/passes'
 import { useEngine } from '@/hooks/useEngine'
 import { prefersReducedMotion } from '@/lib/motion'
+import { AwardsSection } from '@/sections/awards/AwardsSection'
 import { CountdownSection } from '@/sections/countdown/CountdownSection'
 import { FaqSection } from '@/sections/faq/FaqSection'
 import { Finale } from '@/sections/finale/Finale'
@@ -40,6 +41,7 @@ export function App() {
         <CountdownSection />
         {prefersReducedMotion ? <SpeakerList /> : <SpeakerStage />}
         <WaysSection />
+        <AwardsSection />
         <ProgrammeSection />
         <PassesSection onBook={book} />
         <PartnersSection />

@@ -5,7 +5,7 @@
   --gut: 0px;
   --tg: clamp(14px, 1.5vw, 26px);
   --cp: clamp(18px, 1.45vw, 26px);
-  padding: clamp(120px, 16vh, 176px) var(--spacing-gutter) clamp(90px, 13vh, 150px);
+  padding: clamp(68px, 9vh, 108px) var(--spacing-gutter) clamp(56px, 8vh, 88px);
 }
 .partners > * {
   position: relative;

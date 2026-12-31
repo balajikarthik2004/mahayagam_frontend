@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The OMG Spiritual Superstar Awards · Awarded at Mahayagam 2.0</title>
+<meta name="description" content="Get awarded for the spiritual content you create. Nominate yourself or someone else for the OMG Spiritual Superstar Awards, given live at Mahayagam 2.0 on Mahashivratri, 6 March 2027.">
+<meta property="og:title" content="The OMG Spiritual Superstar Awards">
+<meta property="og:description" content="Creating spiritual content? Get nominated. Awarded live at Mahayagam 2.0, Mahashivratri 2027.">
+<!-- where script.js sends nominations; empty means /api on this site -->
+<meta name="api-base" content="%VITE_API_BASE%">
+<meta name="theme-color" content="#021d3c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600&family=Montserrat:wght@500;800&family=Outfit:wght@400;500;600&family=Russo+One&family=Fira+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<link rel="preload" href="/awards/assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/awards/assets/fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/awards/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/awards/style.css">
+</head>
+<body>
+<!-- reusable icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe09a"/><stop offset="1" stop-color="#e2a03a"/></linearGradient>
+    <symbol id="laurel" viewBox="-6 0 66 170"><path d="M53.6 150.5A74 74 0 0 1 50.1 19.3" fill="none" stroke="#d99a35" stroke-width="1.6"/><g fill="url(#gold)"><path transform="translate(44.6 145.3) rotate(178) scale(1.06 1.06)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(44.6 145.3) rotate(250) scale(1.06 -1.06)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(31.0 133.5) rotate(192) scale(1.03 1.03)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(31.0 133.5) rotate(264) scale(1.03 -1.03)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(20.7 118.7) rotate(206) scale(0.99 0.99)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(20.7 118.7) rotate(278) scale(0.99 -0.99)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(14.2 101.9) rotate(220) scale(0.96 0.96)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(14.2 101.9) rotate(292) scale(0.96 -0.96)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(12.0 84.0) rotate(234) scale(0.92 0.92)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(12.0 84.0) rotate(306) scale(0.92 -0.92)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(14.2 66.1) rotate(248) scale(0.89 0.89)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(14.2 66.1) rotate(320) scale(0.89 -0.89)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(20.7 49.3) rotate(262) scale(0.85 0.85)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(20.7 49.3) rotate(334) scale(0.85 -0.85)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(31.0 34.5) rotate(276) scale(0.82 0.82)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(31.0 34.5) rotate(348) scale(0.82 -0.82)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(44.6 22.7) rotate(290) scale(0.78 0.78)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(44.6 22.7) rotate(362) scale(0.78 -0.78)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/><path transform="translate(49.0 19.9) rotate(330) scale(.75)" d="M0 0C4 -6 13 -7 19 0C13 5 5 5 0 0Z"/></g></symbol>
+    <symbol id="i-temple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2.500M9.500 4.500h5l1 4h-7zM8 8.500h8l1.500 5h-11zM5 13.500h14V21H5zM3 21h18M10 21v-3.500a2 2 0 0 1 4 0V21"/></symbol>
+    <symbol id="i-lotus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c3 3.500 3 9.500 0 14-3-4.500-3-10.500 0-14zM12 19c-1-4.500-3.500-7.500-7-8.500 0 5 2.500 8 7 8.500zM12 19c1-4.500 3.500-7.500 7-8.500 0 5-2.500 8-7 8.500zM5.300 13.800C4 13.700 3 13.900 2 14.300 4 17.500 7.500 19 12 19c4.500 0 8-1.500 10-4.700-1-.4-2-.6-3.300-.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/><path d="m12 6 .9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.5 0-3.3-2.2-5.6-3.6-7.3-.4 1.6-1.3 2.8-2.6 3.3C13.4 8 12 5 9.5 2 9.5 6 5 9 5 15.5 5 19.3 8 22 12 22z"/><path d="M12 22c-1.7 0-3-1.2-3-3 0-2 1.7-3 3-5 1.3 2 3 3 3 5 0 1.8-1.3 3-3 3z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-debate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h11v8H8l-3 3v-3H3z"/><path d="M14 9h7v8h-2v3l-3-3h-5v-4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6z"/><path d="M12 6v14.5"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M17.5 9a4 4 0 0 1 0 6M7 14l1 6h3l-1-5"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 2.8 2.8L16.5 9"/></symbol>
+    <symbol id="corner" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 30V1h29"/><path d="M8 20V8h12"/><circle cx="8" cy="8" r="2.5" fill="currentColor" stroke="none"/><path d="M14 14c4-1 6 1 5 5"/></symbol>
+  </defs>
+</svg>
+
+<nav id="nav" class="clear" aria-label="Main">
+  <a class="back" href="../" aria-label="Back to Mahayagam 2.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Mahayagam 2.0</span></a>
+  <a class="logo" href="#top"><img src="/awards/assets/logo.png" width="204" height="70" alt="Oh My God, Yours Spiritually"></a>
+  <div class="links">
+    <a class="link on" href="#top">Awards</a>
+    <a class="link" href="#categories">Categories</a>
+    <a class="link" href="#guests">Celebrities</a>
+    <a class="link" href="#event">The night</a>
+    <a class="link" href="#steps">How it works</a>
+  </div>
+  <a class="cta" href="#apply">Nominate now</a>
+</nav>
+
+<div class="page">
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="stage" aria-hidden="true"><i class="beam"></i></div>
+  <div class="shiva" role="img" aria-label="Sculpture of Lord Shiva with the crescent moon"><i></i><i class="lit"></i></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="spot flat" id="spot" role="img" aria-label="The OMG Star award"></div>
+  <div class="hero-copy">
+    <div class="aname-wrap">
+      <svg class="laurel-ic" aria-hidden="true"><use href="#laurel"/></svg>
+      <div class="aname-mid">
+        <p class="aname">The OMG Spiritual Superstar Awards</p>
+        <span class="lotus-rule" aria-hidden="true"><i></i><svg><use href="#i-lotus"/></svg><i></i></span>
+      </div>
+      <svg class="laurel-ic flip" aria-hidden="true"><use href="#laurel"/></svg>
+    </div>
+    <h1><span class="l2">Your devotion</span> <span class="l3">deserves a stage.</span></h1>
+    <svg class="gold-arc" viewBox="0 0 620 34" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#f2b857" stop-opacity="0"/><stop offset=".26" stop-color="#f6c76d" stop-opacity=".75"/><stop offset=".52" stop-color="#fff4c4"/><stop offset=".78" stop-color="#e9a944" stop-opacity=".7"/><stop offset="1" stop-color="#d49334" stop-opacity="0"/></linearGradient>
+        <filter id="arcBlur" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="3.4"/></filter>
+      </defs>
+      <path d="M10 30Q310 -8 610 26" fill="none" stroke="url(#arcG)" stroke-width="5" opacity=".75" filter="url(#arcBlur)"/>
+      <path d="M10 30Q310 -8 610 26" fill="none" stroke="url(#arcG)" stroke-width="2.1" stroke-linecap="round"/>
+    </svg>
+    <p class="sub">Get awarded for the spiritual content you create. Songs, stories, photography, temple vlogs and more.</p>
+    <div class="actions">
+      <a class="hbtn" href="#apply">Nominate now <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 10.5l9-9M3.5 1.5h7v7"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="cats" id="categories">
+  <div class="wrap">
+    <div class="cats-bar">
+      <div class="cats-head">
+        <span class="eyebrow rv">Award categories</span>
+        <h2 class="rv d1">Who can be <em>nominated?</em></h2>
+        <p class="cats-lead rv d2">Eight categories celebrating every voice that brings devotion to life.</p>
+      </div>
+      <div class="cats-nav rv d2" aria-label="Scroll categories">
+        <span class="cats-hint">Scroll to explore</span>
+        <div class="cats-btns">
+          <button type="button" class="cbtn" id="catPrev" aria-label="Previous categories" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="cbtn" id="catNext" aria-label="Next categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="crail-wrap">
+    <ul class="crail" id="catRail" tabindex="0" aria-label="Award categories">
+      <li class="cat rv d1"><a href="#apply" data-cat="Spiritual Photographer"><div class="cat-pic"><img src="/awards/assets/categories/photographer.webp" width="820" height="546" alt="A photographer capturing a grand temple tower at sunrise" loading="lazy"><span class="cat-no">01</span></div><div class="cat-body"><span class="cat-ic"><svg><use href="#i-cam"/></svg></span><h3>Spiritual Photographer</h3><p>Captures temples, festivals and faith in a single frame.</p><span class="cat-go">Nominate <svg><use href="#i-arrow"/></svg></span></div></a></li>
+      <li class="cat rv d2"><a href="#apply" data-cat="Temple Vlogger"><div class="cat-pic"><img src="/awards/assets/categories/vlogger.webp" width="820" height="546" alt="A vlogger filming in front of a temple tower" loading="lazy"><span class="cat-no">02</span></div><div class="cat-body"><span class="cat-ic"><svg><use href="#i-temple"/></svg></span><h3>Temple Vlogger</h3><p>Takes viewers along to temples and on yatras.</p><span class="cat-go">Nominate <svg><use href="#i-arrow"/></svg></span></div></a></li>
+      <li class="cat rv d3"><a href="#apply" data-cat="Storyteller"><div class="cat-pic"><img src="/awards/assets/categories/storyteller.webp" width="820" height="546" alt="A storyteller speaking into a studio microphone" loading="lazy"><span class="cat-no">03</span></div><div class="cat-body"><span class="cat-ic"><svg><use href="#i-mic"/></svg></span><h3>Storyteller</h3><p>Brings the stories of gods and saints to life.</p><span class="cat-go">Nominate <svg><use href="#i-arrow"/></svg></span></div></a></li>
+      <li class="cat rv d4"><a href="#apply" data-cat="Devotional Singer or Musician"><div class="cat-pic"><img src="/awards/assets/categories/singer.webp" width="820" height="546" alt="A devotional singer performing with an instrument" loading="lazy"><span class="cat-no">04</span></div><div class="cat-body"><span class="cat-ic"><svg><use href="#i-music"/></svg></span><h3>Devotional Singer or Musician</h3><p>Shares bhajans, songs and chants from the heart.</p><span class="cat-go">Nominate <svg><use href="#i-arrow"/></svg></span></div></a></li>
+      <li class="cat rv d1"><a href="#apply" data-cat="Devotional Artist or Dancer"><div class="cat-pic"><img src="/awards/assets/categories/dancer.webp" width="820" height="546" alt="A classical dancer performing at a temple" loading="lazy"><span class="cat-no">05</span></div><div class="cat-body"><span class="cat-ic"><svg><use href="#i-lotus"/></svg></span><h3>Devotional Artist or Dancer</h3><p>Expresses devotion through art and dance.</p><span class="cat-go">Nominate <svg><use href="#i-arrow"/></svg></span></div></a></li>
+      <li class="cat rv d2"><a href="#apply" data-cat="Scripture and Wisdom Educator"><div class="cat-pic"><img src="/awards/assets/categories/educator.webp" width="820" height="546" alt="An educator explaining sacred scriptures" loading="lazy"><span class="cat-no">06</span></div><div class="cat-body"><span class="cat-ic"><svg><use href="#i-book"/></svg></span><h3>Scripture and Wisdom Educator</h3><p>Makes sacred texts and teachings easy to follow.</p><span class="cat-go">Nominate <svg><use href="#i-arrow"/></svg></span></div></a></li>
+      <li class="cat rv d3"><a href="#apply" data-cat="Rituals and Festivals Creator"><div class="cat-pic"><img src="/awards/assets/categories/rituals.webp" width="820" height="546" alt="Performing a traditional aarti before a deity" loading="lazy"><span class="cat-no">07</span></div><div class="cat-body"><span class="cat-ic"><svg><use href="#i-fire"/></svg></span><h3>Rituals and Festivals Creator</h3><p>Shows how pujas and festivals are celebrated.</p><span class="cat-go">Nominate <svg><use href="#i-arrow"/></svg></span></div></a></li>
+      <li class="cat rv d4"><a href="#apply" data-cat="Young Spiritual Creator"><div class="cat-pic"><img src="/awards/assets/categories/young.webp" width="820" height="546" alt="A young creator smiling outside a grand temple" loading="lazy"><span class="cat-no">08</span></div><div class="cat-body"><span class="cat-ic"><svg><use href="#i-star"/></svg></span><h3>Young Spiritual Creator</h3><p>A fresh young voice sharing faith in their own way.</p><span class="cat-go">Nominate <svg><use href="#i-arrow"/></svg></span></div></a></li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <div class="cats-foot rv d2">
+      <div class="cats-prog" aria-hidden="true"><i id="catProg"></i></div>
+      <p class="other"><span>Create something else in the spiritual space?</span> <a href="#apply" data-cat="Other spiritual content">You can still apply <svg><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPLY ================= -->
+<section class="apply" id="apply">
+  <div class="wrap apply-grid">
+    <div class="side">
+      <span class="eyebrow rv">Nominations are open</span>
+      <h2 class="rv d1">Nominate yourself, <em>or someone else.</em></h2>
+      <p class="rv d2">Choose a category and tell us about the creator. It takes about two minutes.</p>
+      <ul class="rv d3">
+        <li><svg><use href="#i-tick"/></svg>Free to nominate</li>
+        <li><svg><use href="#i-tick"/></svg>Creators of every size welcome</li>
+        <li><svg><use href="#i-tick"/></svg>Shortlisted creators hear from us on WhatsApp</li>
+      </ul>
+    </div>
+
+    <div class="formcard rv d2" id="formcard">
+      <div class="seg" id="seg"><span class="knob"></span><button type="button" class="on" data-mode="self">Nominate myself</button><button type="button" data-mode="nom">Nominate someone else</button></div>
+      <form id="form" novalidate>
+        <input type="hidden" name="entry_type" id="entryType" value="Self nomination">
+        <div class="fgrid">
+          <div class="sub-h nomonly">Your details</div>
+          <div class="field nomonly"><label for="f-nominator_name">Your name <i>*</i></label><input id="f-nominator_name" maxlength="80" aria-describedby="e-nominator_name" name="nominator_name" data-nomreq autocomplete="name"><p class="ferr" id="e-nominator_name"></p></div>
+          <div class="field nomonly"><label for="f-nominator_phone">Your WhatsApp number <i>*</i></label><input id="f-nominator_phone" maxlength="20" aria-describedby="e-nominator_phone" name="nominator_phone" type="tel" data-nomreq autocomplete="tel"><p class="ferr" id="e-nominator_phone"></p></div>
+          <div class="sub-h nomonly">Creator's details</div>
+          <div class="field"><label for="f-name"><span class="selfonly">Your name</span><span class="nomonly">Creator's name</span> <i>*</i></label><input id="f-name" maxlength="80" aria-describedby="e-name" name="name" required><p class="ferr" id="e-name"></p></div>
+          <div class="field"><label for="f-handle">Instagram or Facebook handle <i>*</i></label><input id="f-handle" maxlength="120" aria-describedby="e-handle" name="handle" placeholder="@handle" required><p class="ferr" id="e-handle"></p></div>
+          <div class="field"><label for="f-category">Category <i>*</i></label>
+            <select id="f-category" aria-describedby="e-category" name="category" required><option value="">Choose one</option><option>Spiritual Photographer</option><option>Temple Vlogger</option><option>Storyteller</option><option>Devotional Singer or Musician</option><option>Devotional Artist or Dancer</option><option>Scripture and Wisdom Educator</option><option>Rituals and Festivals Creator</option><option>Young Spiritual Creator</option><option>Other spiritual content</option></select><p class="ferr" id="e-category"></p></div>
+          <div class="field"><label for="f-followers">Followers</label>
+            <select id="f-followers" name="followers"><option value="">Choose</option><option>Under 10K</option><option>10K to 50K</option><option>50K to 1 lakh</option><option>1 lakh to 5 lakh</option><option>5 lakh to 10 lakh</option><option>Over 10 lakh</option></select></div>
+          <div class="field"><label for="f-city">City <i>*</i></label><input id="f-city" maxlength="80" aria-describedby="e-city" name="city" required autocomplete="address-level2"><p class="ferr" id="e-city"></p></div>
+          <div class="field selfonly"><label for="f-phone">WhatsApp number <i>*</i></label><input id="f-phone" maxlength="20" aria-describedby="e-phone" name="phone" type="tel" data-selfreq autocomplete="tel"><p class="ferr" id="e-phone"></p></div>
+          <div class="field selfonly"><label for="f-email">Email</label><input id="f-email" maxlength="254" aria-describedby="e-email" name="email" type="email" autocomplete="email"><p class="ferr" id="e-email"></p></div>
+          <div class="field"><label for="f-best_reel">Link to a favourite photo, reel or video</label><input id="f-best_reel" maxlength="500" aria-describedby="e-best_reel" name="best_reel" type="url" placeholder="https://"><p class="ferr" id="e-best_reel"></p></div>
+        </div>
+        <p class="formerr" id="formErr" role="alert" hidden></p>
+        <div class="form-foot">
+          <small>By submitting, you agree to be contacted by OMG about the awards.</small>
+          <button class="btn btn-primary" type="submit" id="submitBtn"><span>Submit</span> <svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </form>
+      <div class="success">
+        <div class="ok"><svg><use href="#i-tick"/></svg></div>
+        <h3>Thank you</h3>
+        <p id="successMsg">Your nomination is in. If you're shortlisted, the OMG team will reach out on WhatsApp.</p>
+        <button class="btn btn-ghost" type="button" id="again">Submit another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CELEBRITIES ================= -->
+<section class="guests" id="guests">
+  <div class="lamps" aria-hidden="true"><svg viewBox="0 0 900 420" aria-hidden="true"><defs>
+      <linearGradient id="gW" gradientUnits="userSpaceOnUse" x1="430" y1="40" x2="570" y2="275"><stop stop-color="#ffc98a" stop-opacity=".26"/><stop offset=".5" stop-color="#ffc98a" stop-opacity=".12"/><stop offset="1" stop-color="#ffc98a" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gB" gradientUnits="userSpaceOnUse" x1="170" y1="0" x2="340" y2="298"><stop stop-color="#4f9bff" stop-opacity=".5"/><stop offset=".5" stop-color="#4f9bff" stop-opacity=".2"/><stop offset="1" stop-color="#4f9bff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="gL"><stop stop-color="#ffe9c4"/><stop offset=".62" stop-color="#ffcf8f"/><stop offset="1" stop-color="#f0a356" stop-opacity=".55"/></radialGradient>
+      <filter id="fB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="17"/></filter><filter id="fL" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>
+      <g id="lampSide"><g filter="url(#fB)"><path fill="url(#gB)" d="M98 -13L287 376L373 324L122 -27Z"/><path fill="url(#gB)" d="M201 -12L402 399L498 341L229 -28Z"/><path fill="url(#gW)" d="M345 54L557 375L663 285L379 26Z"/><path fill="url(#gW)" d="M416 69L628 377L732 283L448 39Z"/><path fill="url(#gW)" d="M487 82L715 366L805 274L515 54Z"/><path fill="url(#gW)" d="M540 96L760 362L840 278L564 72Z"/></g>
+      <g filter="url(#fL)" fill="url(#gL)"><circle cx="362" cy="40" r="22" opacity="1"/><circle cx="432" cy="54" r="22" opacity="0.95"/><circle cx="501" cy="68" r="20" opacity="0.8"/><circle cx="552" cy="84" r="17" opacity="0.65"/></g></g></svg></div>
+  <div class="lamps right" aria-hidden="true"><svg viewBox="0 0 900 420"><use href="#lampSide"/></svg></div>
+  <canvas id="gdust" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow both rv">On stage at Mahayagam 2.0</span>
+      <h2 class="rv d1">Celebrity <em>guests</em></h2>
+    </div>
+    <ul class="faces" tabindex="0" aria-label="Celebrity guests">
+      <li class="face lead rv d1" tabindex="0" data-role="Special Guest"><img src="/awards/assets/guests/sp-charan.webp" width="900" height="980" alt="SP Charan" loading="lazy"><div class="face-info"><h3>SP Charan</h3><span class="role">Singer, Actor &amp; Producer</span><p class="bio">SP Charan is an Indian playback singer, actor and film producer, known for his powerful voice and his work in Tamil and Telugu cinema.</p></div></li>
+      <li class="face g-em rv d2" tabindex="0" data-role="Celebrity Guest"><img src="/awards/assets/guests/erode-mahesh.webp" width="900" height="980" alt="Erode Mahesh" loading="lazy"><div class="face-info"><h3>Erode Mahesh</h3><span class="role">Speaker, TV Host &amp; Actor</span><p class="bio">Erode Mahesh is a speaker, TV host and actor, loved for his quick wit and his ability to make audiences laugh.</p></div></li>
+      <li class="face g-gg rv d3" tabindex="0" data-role="Celebrity Guest"><img src="/awards/assets/guests/g-gnanasambandam.webp" width="900" height="980" alt="G. Gnanasambandam" loading="lazy"><div class="face-info"><h3>G. Gnanasambandam</h3><span class="role">Tamil Scholar &amp; Professor</span><p class="bio">Professor G. Gnanasambandam is a renowned Tamil speaker and professor, known for his captivating spiritual and literary discourses.</p></div></li>
+      <li class="face g-kv rv d1" tabindex="0" data-role="Celebrity Guest"><img src="/awards/assets/guests/kabila-vishalakshi.webp" width="900" height="980" alt="Kabila Vishalakshi" loading="lazy"><div class="face-info"><h3>Kabila Vishalakshi</h3><span class="role">Motivational Speaker</span><p class="bio">Kabila Vishalakshi is a Tamil motivational speaker and pattimandram orator, known for inspiring audiences with her powerful words.</p></div></li>
+      <li class="face g-an rv d2" tabindex="0" data-role="Celebrity Guest"><img src="/awards/assets/guests/aranthangi-nisha.webp" width="900" height="980" alt="Aranthangi Nisha" loading="lazy"><div class="face-info"><h3>Aranthangi Nisha</h3><span class="role">Comedian, Actress &amp; TV Host</span><p class="bio">Aranthangi Nisha is a stand-up comedian, film actress and TV personality, known for her bold humour and quick wit.</p></div></li>
+      <li class="face g-br rv d3" tabindex="0" data-role="Celebrity Guest"><img src="/awards/assets/guests/britto.webp" width="900" height="980" alt="Britto" loading="lazy"><div class="face-info"><h3>Britto</h3><span class="role">Speaker &amp; TV Personality</span><p class="bio">Vijay TV Britto is a popular Tamil speaker and television personality, known for his sharp humour and engaging stage presence.</p></div></li>
+      <li class="face g-pa rv d1" tabindex="0" data-role="Celebrity Guest"><img src="/awards/assets/guests/palani.webp" width="900" height="980" alt="Palani" loading="lazy"><div class="face-info"><h3>Palani</h3><span class="role">Comedian &amp; TV Personality</span><p class="bio">KPY Palani is a Tamil television personality and comedian, known for his humour and lively stage presence.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= EVENT ================= -->
+<section class="event" id="event">
+  <img class="event-trishul" src="/awards/assets/events/trishul-bg.webp" width="508" height="1628" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <div class="ev-head">
+      <div>
+        <span class="eyebrow rv">Mahayagam 2.0</span>
+        <h2 class="rv d1">One night. <em>12 hours</em> of devotion.</h2>
+        <p class="rv d2"><b>Saturday, 6 March 2027</b> · 6 PM to 6 AM · Hosur</p>
+      </div>
+      <div class="countdown rv d2" aria-label="Countdown to Mahayagam 2.0">
+        <div class="cd"><b id="cdD">--</b><small>Days</small></div>
+        <div class="cd"><b id="cdH">--</b><small>Hrs</small></div>
+        <div class="cd"><b id="cdM">--</b><small>Min</small></div>
+        <div class="cd"><b id="cdS">--</b><small>Sec</small></div>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile rv d1"><div class="pic"><img src="/awards/assets/events/yagam.webp" width="800" height="800" alt="Lord Shiva behind the sacred fire" loading="lazy"></div><div class="ic"><svg><use href="#i-fire"/></svg></div><h3>The Mahayagam</h3><p>Sri Rudram chanted through the night around the sacred fire.</p></div>
+      <div class="tile rv d2"><div class="pic"><img src="/awards/assets/events/bhajan.webp" width="800" height="800" alt="Lord Shiva with devotional instruments" loading="lazy"></div><div class="ic"><svg><use href="#i-music"/></svg></div><h3>Bhajan Jamming</h3><p>Live devotional music, made for singing along.</p></div>
+      <div class="tile rv d3"><div class="pic"><img src="/awards/assets/events/pattimandram.webp" width="800" height="800" alt="Nataraja above a debate stage" loading="lazy"></div><div class="ic"><svg><use href="#i-debate"/></svg></div><h3>Spiritual Pattimandram</h3><p>A spirited debate on faith and life.</p></div>
+      <div class="tile rv d4"><div class="pic"><img src="/awards/assets/events/discourse.webp" width="800" height="800" alt="Lord Shiva with an open scripture and lamp" loading="lazy"></div><div class="ic"><svg><use href="#i-book"/></svg></div><h3>Discourses</h3><p>Talks on Shiva, dharma and everyday devotion.</p></div>
+      <div class="tile hl rv d5"><div class="pic"><img src="/awards/assets/stage-deep.jpg" alt="" loading="lazy"><img class="bust" src="/awards/assets/shiva-bust.webp" alt="" loading="lazy"><img class="prize" src="/awards/assets/award.webp" alt="The OMG Star award" loading="lazy"></div><span class="badge">You</span><div class="ic"><svg><use href="#i-star"/></svg></div><h3>Spiritual Superstar Awards</h3><p>The year's top creators, honoured on stage.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEPS ================= -->
+<section class="steps-sec" id="steps">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow both rv">How it works</span>
+      <h2 class="rv d1">Three steps to the <em>spotlight</em></h2>
+    </div>
+    <div class="steps rv" id="stepsRow">
+      <div class="track"><i></i></div>
+      <div class="step rv d1"><div class="ic"><svg><use href="#i-send"/></svg></div><span class="no">STEP 01</span><h3>Nominate</h3><p>Put yourself forward, or a creator you love. Takes two minutes.</p></div>
+      <div class="step rv d2"><div class="ic"><svg><use href="#i-check"/></svg></div><span class="no">STEP 02</span><h3>Get shortlisted</h3><p>The OMG jury picks the Spiritual Superstars of 2026.</p></div>
+      <div class="step rv d3"><div class="ic"><svg><use href="#i-award"/></svg></div><span class="no">STEP 03</span><h3>Be honoured on stage</h3><p>Receive your award live on Mahashivratri night.</p></div>
+    </div>
+    <div class="perks rv d2">
+      <span><svg><use href="#i-award"/></svg>Spiritual Superstar award</span>
+      <span><svg><use href="#i-ticket"/></svg>Entry to Mahayagam 2.0</span>
+      <span><svg><use href="#i-mega"/></svg>Feature on OMG Official</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAHAYAGAM ================= -->
+<section class="maha" id="mahayagam">
+  <img class="mshiva" src="/awards/assets/mahayagam-shiva.webp" width="1920" height="1080" alt="Lord Shiva with closed eyes, crescent moon and trishul" loading="lazy">
+  <div class="wrap center">
+    <span class="eyebrow both rv">Saturday, 6 March 2027 · Hosur</span>
+    <h2 class="rv d1">Mahayagam <em>2.0</em></h2>
+    <p class="say rv d2">The awards are one part of a much bigger night. Visit the Mahayagam page for the speakers, the programme and passes.</p>
+    <a class="btn btn-primary rv d3" id="visit" href="../">Visit the Mahayagam page <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">OMG</span>
+    <span>The OMG Spiritual Superstar Awards · Awarded at Mahayagam 2.0</span>
+    <span class="tag">#TOSS</span>
+  </div>
+</footer>
+</div>
+
+<div class="gpop" id="guestPop" role="dialog" aria-hidden="true">
+  <div class="gpop-stage"><img id="gpopImg" alt=""><span class="gpop-role" id="gpopRole"></span><button type="button" class="gpop-x" id="gpopX" aria-label="Close">×</button></div>
+  <div class="gpop-body"><h3 id="gpopName"></h3><p id="gpopBio"></p></div>
+</div>
+<div class="gpop-back" id="guestPopBack" aria-hidden="true"></div>
+<div class="mcta" id="mcta"><a class="btn btn-primary" href="#apply">Nominate now <svg><use href="#i-arrow"/></svg></a></div>
+
+<script src="/awards/script.js" onerror="document.documentElement.classList.add('nojs')"></script>
+<script src="/awards/lib/three.min.js"></script>
+<script src="/awards/hero3d.js"></script>
+</body>
+</html>

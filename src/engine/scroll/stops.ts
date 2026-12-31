@@ -13,6 +13,7 @@ export type Rest = [first: number, last: number]
 /** Every place where the page can come to rest, measured from the layout as it is now. */
 export function createStops({ topOf, pinH }: Runtime, programme: ProgrammeScene, ways: Ways) {
   const meet = $('#meet')
+  const awards = $('#awards')
   const finale = $('#finale')
   const blocks = { passes: $('#passes'), partners: $('#partners'), faq: $('#faq') }
 
@@ -50,6 +51,7 @@ export function createStops({ topOf, pinH }: Runtime, programme: ProgrammeScene,
       topOf(meet) + ih * 0.15, // the first three speakers
       topOf(meet) + ih * 0.72, // the other three
       ...ways.items.map((_, i) => ways.wayStop(i)),
+      ...rest(awards),
       ...Array.from({ length: programme.count }, (_, i) => programme.eventAt(i)),
     ]
     for (const el of Object.values(blocks)) {
@@ -67,7 +69,7 @@ export function createStops({ topOf, pinH }: Runtime, programme: ProgrammeScene,
       .filter((y, i, list) => !i || y - list[i - 1] > 8)
   }
 
-  return { all, rest, nightRest, waysRest, scenicEnd, finaleIsPinned, meet, finale, blocks }
+  return { all, rest, nightRest, waysRest, scenicEnd, finaleIsPinned, meet, awards, finale, blocks }
 }
 
 export type Stops = ReturnType<typeof createStops>

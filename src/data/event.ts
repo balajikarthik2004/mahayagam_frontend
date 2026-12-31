@@ -22,6 +22,7 @@ export const CONTACT = {
 /** The menu. `#speakers` and `#programme` are places inside pinned scenes, not the start of a section. */
 export const NAV_LINKS = [
   { label: 'Speakers', href: '#speakers' },
+  { label: 'Awards', href: '#awards' },
   { label: 'Programme', href: '#programme' },
   { label: 'Passes', href: '#passes' },
   { label: 'Sponsor', href: '#partners' },

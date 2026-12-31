@@ -17,6 +17,8 @@ npm run format
 
 ```
 public/            fonts, images and video, served as they are
+public/awards/     script, styles, 3D stage and pictures of the awards page
+awards/index.html  the OMG Spiritual Superstar Awards page, at /awards/
 src/
   main.tsx         entry; sets the motion class before the first render
   App.tsx          the page, section by section
@@ -45,6 +47,12 @@ in place and stops it on unmount.
 - Speakers: `src/data/speakers.ts`, with photos in `public/img/speakers/`
 - Prices and passes: `src/data/passes.json`, and the same change in `../backend/src/catalogue/passes.json`
 - Programme, partners, questions: the matching file in `src/data/`
+
+## Awards page
+
+`/awards/` is a plain HTML page with its own 3D stage. Its form saves nominations through the booking
+service (`POST /public/nominations`); the office sees them in the admin portal. The categories in
+`awards/index.html` must match `AWARD_CATEGORIES` in `../backend/src/catalogue/index.ts`.
 
 ## Motion
 

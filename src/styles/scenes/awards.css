@@ -1,0 +1,310 @@
+/* the OMG Spiritual Superstar Awards: the stage and the trophy, and the way to the page where creators are nominated */
+.awards {
+  position: relative;
+  z-index: 2;
+  padding: 0;
+  scroll-margin-top: 84px;
+  overflow-x: clip;
+}
+.scrub .awards {
+  margin-top: -36vh;
+}
+.awards-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(500px, 78vh, 760px);
+  display: flex;
+  align-items: center;
+  padding: clamp(56px, 8vh, 88px) var(--spacing-gutter);
+  overflow: hidden;
+  background: transparent;
+}
+.awards-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  pointer-events: none;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 86%, transparent 100%);
+}
+.scrub .awards-bg {
+  transform: translate3d(0, 18px, 0) scale(1.07);
+  transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scrub .awards-stage.in .awards-bg {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.awards-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 8, 24, 0.58) 0%,
+    rgba(2, 8, 24, 0.34) 36%,
+    rgba(2, 8, 24, 0.06) 58%,
+    rgba(2, 8, 24, 0) 76%
+  );
+}
+.awards-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background:
+    radial-gradient(ellipse 34% 48% at 56% 32%, rgba(96, 158, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 26% 24% at 77% 72%, rgba(255, 204, 112, 0.14), transparent 72%);
+  animation: awBreathe 8s ease-in-out infinite;
+}
+@keyframes awBreathe {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+.awards-copy {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: min(580px, 46vw);
+  padding-left: clamp(0px, 3.2vw, 52px);
+  text-align: left;
+}
+.awards-eyebrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(12px, 2vh, 22px);
+}
+.awards-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #f5ca68;
+  font: 600 clamp(12.5px, 1.08vw, 17.5px)/1.25 var(--font-sans);
+  letter-spacing: 0.015em;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(2, 6, 18, 0.9);
+}
+.awards-laurel {
+  width: 22px;
+  height: 42px;
+  flex: none;
+  color: #f2c15b;
+  filter: drop-shadow(0 0 8px rgba(243, 190, 96, 0.38));
+}
+.awards-laurel.r {
+  transform: scaleX(-1);
+}
+.awards-div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(380px, 92%);
+  margin: 6px auto 0;
+}
+.awards-div::before,
+.awards-div::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(243, 200, 105, 0), rgba(243, 200, 105, 0.72));
+}
+.awards-div::after {
+  transform: scaleX(-1);
+}
+.awards-div svg {
+  width: 26px;
+  height: 16px;
+  flex: none;
+  color: #f4c864;
+}
+.awards-h {
+  margin: 0;
+  font: 500 clamp(42px, 4.8vw, 78px)/1.06 var(--font-display);
+  letter-spacing: -0.015em;
+  color: #f8f7f2;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #f8f7f2;
+  text-shadow: 0 4px 26px rgba(2, 6, 18, 0.78);
+  padding-bottom: 0.04em;
+}
+.awards-h em {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  color: #f6c968;
+  background: linear-gradient(176deg, #ffebb4 8%, #f5c662 52%, #da9a3e 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.1em;
+  padding-right: 0.06em;
+}
+.awards-arc {
+  display: block;
+  width: min(470px, 100%);
+  height: 14px;
+  margin: clamp(6px, 1.2vh, 12px) 0 clamp(14px, 2vh, 22px);
+  overflow: visible;
+}
+.scrub .awards-arc path {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  transition: stroke-dashoffset 1.5s 0.45s var(--ease-soft);
+}
+.scrub .awards-stage.in .awards-arc path {
+  stroke-dashoffset: 0;
+}
+.awards-copy p {
+  margin: 0;
+  max-width: 29em;
+  color: #e2e8f4;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.58;
+  text-shadow: 0 2px 16px rgba(2, 6, 18, 0.92);
+}
+.awards-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  margin-top: clamp(22px, 3.2vh, 34px);
+  min-height: 52px;
+  gap: 10px;
+  padding: 0 32px;
+  color: #f8e1a6;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  background: rgba(5, 12, 30, 0.72);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(246, 202, 110, 0.82),
+    0 10px 28px -10px rgba(0, 0, 0, 0.65);
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s var(--ease-soft),
+    color 0.35s var(--ease-soft),
+    box-shadow 0.4s var(--ease-soft);
+}
+.awards-cta:hover {
+  color: #1a1204;
+  background: linear-gradient(180deg, #fde294 0%, #eaa942 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 224, 0.7),
+    0 14px 36px -8px rgba(243, 190, 96, 0.58);
+  transform: translate3d(0, -2px, 0);
+}
+.awards-cta svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.awards-cta:hover svg {
+  transform: translate3d(3px, -3px, 0);
+}
+.scrub .awards-copy > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  will-change: transform, opacity;
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scrub .awards-copy > :nth-child(2) {
+  transition-delay: 0.12s;
+}
+.scrub .awards-copy > :nth-child(3) {
+  transition-delay: 0.24s;
+}
+.scrub .awards-copy > :nth-child(4) {
+  transition-delay: 0.36s;
+}
+.scrub .awards-copy > :nth-child(5) {
+  transition-delay: 0.48s;
+}
+.scrub .awards-stage.in .awards-copy > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (max-width: 860px) {
+  .awards-stage {
+    min-height: 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0;
+    text-align: center;
+  }
+  .awards-bg {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 16/9;
+    height: auto;
+    object-fit: cover;
+    object-position: 76% 50%;
+  }
+  .awards-stage::before {
+    display: none;
+  }
+  .awards-copy {
+    max-width: none;
+    width: 100%;
+    padding: 26px var(--spacing-gutter) 42px;
+    text-align: center;
+    margin-top: -36px;
+    background: linear-gradient(
+      180deg,
+      rgba(3, 6, 15, 0) 0%,
+      rgba(3, 6, 15, 0.92) 22%,
+      #03060f 48%
+    );
+  }
+  .awards-kicker {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .awards-laurel {
+    width: 18px;
+    height: 34px;
+  }
+  .awards-arc {
+    margin-inline: auto;
+  }
+  .awards-h {
+    font-size: clamp(36px, 9.6vw, 52px);
+  }
+  .awards-copy p {
+    margin-inline: auto;
+  }
+  .awards-cta {
+    width: 100%;
+    max-width: 300px;
+  }
+}

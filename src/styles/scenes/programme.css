@@ -3,12 +3,12 @@
   position: relative;
 }
 .scrub .night {
-  margin-top: -180vh;
-} /* it waits beneath the pictures, and holds still for a moment once they have gone */
+  margin-top: 0;
+}
 .scrub .night::after {
   content: '';
   display: block;
-  height: 308vh;
+  height: 256vh;
 } /* 26vh of scroll for each step from event to event */
 html:not(.scrub) .by-scroll {
   display: none;
@@ -344,10 +344,10 @@ html:not(.scrub) .by-scroll {
 @media (max-width: 820px), (max-aspect-ratio: 9/10) {
   /* on a phone the moon travels down the night */
   .scrub .night > .anchor {
-    top: 96vh;
+    top: 18vh;
   }
   .scrub .night::after {
-    height: 340vh;
+    height: 292vh;
   }
   .night-stage {
     padding: 128px 16px 0;
@@ -453,5 +453,5 @@ html:not(.scrub) .by-scroll {
 .scrub .night > .anchor {
   position: absolute;
   left: 0;
-  top: 96vh;
+  top: 18vh;
 }

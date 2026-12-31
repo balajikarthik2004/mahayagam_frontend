@@ -203,6 +203,7 @@ export function mountTrishul(rt: Runtime, store: FrameStore, { el: waysEl, waysA
         lastVid = vv
         filmEl.style.opacity = vv.toFixed(3)
         filmEl.style.visibility = vv > 0 ? 'visible' : ''
+        filmEl.style.pointerEvents = vv > 0.1 ? 'auto' : ''
         filmEl.style.transform =
           vv > 0 && vv < 1 ? `scale(${(1.035 - 0.035 * easeOut(vv)).toFixed(4)})` : ''
         filmEl.style.filter = vv > 0 && vv < 1 ? `blur(${((1 - vv) * 10).toFixed(1)}px)` : ''
