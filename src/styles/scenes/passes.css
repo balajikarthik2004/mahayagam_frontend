@@ -8,7 +8,7 @@
 .passes {
   position: relative;
   overflow-x: clip;
-  padding: clamp(110px, 15vh, 170px) var(--spacing-gutter) clamp(80px, 11vh, 130px);
+  padding: clamp(68px, 9vh, 108px) var(--spacing-gutter) clamp(52px, 7vh, 84px);
 }
 
 .pt-top.flat,

@@ -84,8 +84,9 @@ function layoutTop(el: HTMLElement): number {
 function buildMoves({ topOf }: Runtime, stops: Stops): Move[] {
   const moves: Move[] = []
   const narrow = innerWidth <= 900
-  const { meet, finale, blocks } = stops
+  const { meet, awards, finale, blocks } = stops
   const ways = stops.waysRest()
+  const stage = stops.rest(awards)
   const night = stops.nightRest()
   const passes = stops.rest(blocks.passes)
   const partners = stops.rest(blocks.partners)
@@ -101,7 +102,7 @@ function buildMoves({ topOf }: Runtime, stops: Stops): Move[] {
       progress: 0,
     })
 
-  // the old section has gone by 60% of the way; the new one comes in from 30%
+  // the new section is there by the middle of the way, and the old one lingers: the screen is never empty
   const change = (
     a: number,
     b: number,
@@ -113,11 +114,11 @@ function buildMoves({ topOf }: Runtime, stops: Stops): Move[] {
     if (leave) {
       const out = createTimeline()
       leave(out)
-      push('out', out, a + distance * 0.03, a + distance * 0.62)
+      push('out', out, a + distance * 0.2, a + distance * 0.92)
     }
     const into = createTimeline()
     arrive(into)
-    push('in', into, a + distance * 0.28, b - distance * 0.13)
+    push('in', into, a, a + distance * 0.52)
   }
 
   // on a phone the cards stand one below the other, so each turns in as it comes up
@@ -130,79 +131,79 @@ function buildMoves({ topOf }: Runtime, stops: Stops): Move[] {
     }
   }
 
-  // the speakers go back into the depth; the picture turns to face you
+  // the speakers give way; the picture turns to face you
   change(topOf(meet) + innerHeight * 0.72, ways[0], null, (t) =>
-    from(t, '.ways-stage', { rotationY: narrow ? 26 : 44, x: vw(12), z: -560 }),
+    from(t, '.ways-stage', { rotationY: narrow ? 10 : 14, x: vw(5), z: -180, opacity: 0 }),
   )
 
-  // the picture turns away; the night comes up out of the depth
+  // the picture turns away; the lights go up on the awards
   change(
     ways[1],
-    night[0],
-    (t) => to(t, '.ways-stage', { rotationY: narrow ? -30 : -48, x: vw(-16), z: -700, opacity: 0 }),
-    (t) => from(t, '.night-stage', { rotationX: 42, y: vh(10), z: -900, opacity: 0 }),
+    stage[0],
+    (t) => to(t, '.ways-stage', { rotationY: narrow ? -10 : -14, x: vw(-5), z: -180, opacity: 0 }),
+    (t) => from(t, '.awards-stage', { y: vh(5), scale: 0.97, opacity: 0 }),
   )
 
-  // the night lies down like the sea and sinks; the passes open like a fan
+  // the stage goes dark; the night comes up
+  change(
+    stage[1],
+    night[0],
+    (t) => to(t, '.awards-stage', { y: vh(-5), scale: 0.975, opacity: 0 }),
+    (t) => from(t, '.night-stage', { rotationX: 12, y: vh(8), z: -220, opacity: 0 }),
+  )
+
+  // the night sinks; the passes open like a fan
   change(
     night[1],
     passes[0],
-    (t) => to(t, '.night-stage', { rotationX: 58, y: vh(42), z: -620, opacity: 0 }),
+    (t) => to(t, '.night-stage', { rotationX: 16, y: vh(12), z: -220, opacity: 0 }),
     (t) => {
-      from(t, '.passes-head', { rotationX: -55, y: vh(12), z: -300, opacity: 0 })
+      from(t, '.passes-head', { rotationX: -14, y: vh(6), z: -140, opacity: 0 })
       if (narrow) return
-      const fan: Place = {
-        rotationY: side(-72),
-        rotationX: (i) => (i === 1 ? -50 : 0),
-        x: side(-120),
-        y: vh(16),
-        z: (i) => (i === 1 ? -260 : -640),
-        opacity: 0,
-      }
-      from(t, '.pass', fan, 0.12, 0.1)
+      const fan: Place = { rotationY: side(-24), x: side(-40), y: vh(8), z: -160, opacity: 0 }
+      from(t, '.pass', fan, 0.1, 0.08)
     },
   )
-  if (narrow) oneByOne('.pass', { rotationX: -48, y: 90, z: -320, opacity: 0 })
+  if (narrow) oneByOne('.pass', { rotationX: -16, y: 48, z: -140, opacity: 0 })
 
   // the passes swing open like temple doors; the sponsor cards stand up one after another
   change(
     passes[1],
     partners[0],
     (t) => {
-      to(t, '.passes-head,.pass-trishul canvas', { y: vh(10), z: -400, opacity: 0 })
+      to(t, '.passes-head,.pass-trishul canvas', { y: vh(-6), z: -160, opacity: 0 })
       const doors: Place = narrow
-        ? { rotationX: 45, y: vh(12), z: -400, opacity: 0 }
-        : { rotationY: side(78), x: side(vw(11)()), y: vh(26), z: -260, opacity: 0 }
+        ? { rotationX: 14, y: vh(-6), z: -160, opacity: 0 }
+        : { rotationY: side(24), x: side(vw(4)()), y: vh(8), z: -160, opacity: 0 }
       to(t, '.pass', doors)
     },
     (t) => {
-      from(t, '.pt-top', { rotationX: -50, y: vh(10), z: -300, opacity: 0 })
-      from(t, '.tier', { rotationX: -82, y: vh(16), z: -360, opacity: 0 }, 0.1, 0.09)
+      from(t, '.pt-top', { rotationX: -14, y: vh(6), z: -140, opacity: 0 })
+      from(t, '.tier', { rotationX: -24, y: vh(8), z: -160, opacity: 0 }, 0.08, 0.07)
     },
   )
 
-  // one side of a turning cube gives way to the next
+  // one side gives way to the next
   change(
     partners[1],
     faq[0],
-    (t) =>
-      to(t, '.pt-top,.pt-pick', { rotationY: -62, x: vw(-26), y: vh(22), z: -420, opacity: 0 }),
+    (t) => to(t, '.pt-top,.pt-pick', { rotationY: -16, x: vw(-7), y: vh(4), z: -180, opacity: 0 }),
     (t) => {
-      from(t, '.faq-head', { rotationY: 58, x: vw(narrow ? 24 : 16), z: -420, opacity: 0 })
+      from(t, '.faq-head', { rotationY: 16, x: vw(narrow ? 6 : 5), z: -180, opacity: 0 })
       if (narrow) return
-      from(t, '.facts', { rotationY: 58, x: vw(20), z: -420, opacity: 0 }, 0.08)
-      from(t, '.qa', { rotationY: 66, x: vw(26), z: -520, opacity: 0 }, 0.14)
+      from(t, '.facts', { rotationY: 16, x: vw(6), z: -180, opacity: 0 }, 0.06)
+      from(t, '.qa', { rotationY: 18, x: vw(7), z: -180, opacity: 0 }, 0.12)
     },
   )
-  if (narrow) oneByOne('.facts,.qa', { rotationY: 34, x: 70, z: -240, opacity: 0 })
+  if (narrow) oneByOne('.facts,.qa', { rotationY: 12, x: 42, z: -120, opacity: 0 })
 
-  // the questions fall back; the temple rises and opens to the whole screen
+  // the questions fall back; the temple rises
   if (stops.finaleIsPinned()) {
     change(
       faq[1],
       topOf(finale),
-      (t) => to(t, '.faq-head,.facts,.qa', { rotationX: 48, y: vh(26), z: -560, opacity: 0 }),
-      (t) => from(t, '.fin-stage', { rotationX: -30, y: vh(-6), z: -620, scale: 0.9, opacity: 0 }),
+      (t) => to(t, '.faq-head,.facts,.qa', { rotationX: 14, y: vh(-6), z: -180, opacity: 0 }),
+      (t) => from(t, '.fin-stage', { rotationX: -10, y: vh(4), z: -180, scale: 0.95, opacity: 0 }),
     )
   }
 

@@ -17,8 +17,9 @@
   --color-kumkum: #e2231a;
   --color-kumkum-bright: #ef3127;
 
-  /* Montserrat for everything */
+  /* Montserrat for everything; Playfair Display for the speakers and the awards */
   --font-sans: Montserrat, system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
   /* the margin at the sides of the page: px-gutter, inset-x-gutter */
   --spacing-gutter: max(5vw, 20px);

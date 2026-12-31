@@ -43,12 +43,13 @@ function SpeakerCard({ speaker, large }: { speaker: Speaker; large: boolean }) {
       >
         {speaker.name}
       </h3>
-      <p className="mt-[5px] text-[14.5px] leading-[1.45] text-silver">{speaker.role}</p>
+      <p className="mt-[5px] text-[13px] leading-[1.45] text-gold-line">{speaker.role}</p>
+      <p className="mt-2 text-[14.5px] leading-[1.45] text-silver">{speaker.bio}</p>
     </li>
   )
 }
 
-/** The speakers as a plain list, three large and three small, for visitors who have motion switched off. */
+/** The speakers as a plain list, three large and four small, for visitors who have motion switched off. */
 export function SpeakerList() {
   return (
     <section
@@ -65,7 +66,7 @@ export function SpeakerList() {
       <p className="mt-5 max-w-[26em] text-[clamp(16px,1.16vw,17.5px)] leading-[1.6] text-silver">
         They will debate faith and everyday life in the spiritual pattimandram.
       </p>
-      <ul className="mt-[clamp(40px,6vh,64px)] grid grid-cols-12 items-end gap-x-[clamp(16px,1.7vw,30px)] gap-y-[clamp(40px,6vh,64px)] phone:mt-10 phone:grid-cols-3 phone:gap-x-4 phone:gap-y-[34px] [&>:nth-child(4)]:col-start-4 phone:[&>:nth-child(4)]:col-start-auto">
+      <ul className="mt-[clamp(40px,6vh,64px)] grid grid-cols-12 items-start gap-x-[clamp(16px,1.7vw,30px)] gap-y-[clamp(40px,6vh,64px)] phone:mt-10 phone:grid-cols-2 phone:gap-x-4 phone:gap-y-[34px] [&>:nth-child(4)]:col-start-3 phone:[&>:nth-child(4)]:col-start-auto">
         {SPEAKERS.map((speaker, i) => (
           <SpeakerCard key={speaker.name} speaker={speaker} large={i < 3} />
         ))}

@@ -70,7 +70,7 @@ export function ProgrammeSection() {
           <h3>{first.title}</h3>
           <p>{first.text}</p>
         </div>
-        <p className="nt-note">Timings may change. The bhajan jamming time will be added soon.</p>
+        <p className="nt-note">Timings may change.</p>
       </div>
     </section>
   )

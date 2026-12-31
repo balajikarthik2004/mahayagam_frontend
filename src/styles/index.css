@@ -15,6 +15,7 @@
 @import './scenes/hero.css' layer(components);
 @import './scenes/meet.css' layer(components);
 @import './scenes/countdown.css' layer(components);
+@import './scenes/awards.css' layer(components);
 @import './scenes/programme.css' layer(components);
 @import './scenes/ways.css' layer(components);
 @import './scenes/passes.css' layer(components);

@@ -1,7 +1,16 @@
 import type { ReactNode, SVGProps } from 'react'
 
 export type ProgrammeIconName =
-  'bell' | 'book' | 'meal' | 'microphone' | 'debate' | 'lotus' | 'question' | 'music' | 'lamp'
+  | 'bell'
+  | 'book'
+  | 'meal'
+  | 'microphone'
+  | 'debate'
+  | 'lotus'
+  | 'question'
+  | 'music'
+  | 'trophy'
+  | 'lamp'
 
 const DRAWINGS: Record<ProgrammeIconName, ReactNode> = {
   bell: (
@@ -44,6 +53,11 @@ const DRAWINGS: Record<ProgrammeIconName, ReactNode> = {
       <path d="M9 18V6l11-2v12M9 9.500l11-2" />
       <circle cx="6.5" cy="18" r="2.5" />
       <circle cx="17.5" cy="16" r="2.5" />
+    </>
+  ),
+  trophy: (
+    <>
+      <path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a2 2 0 0 0 2 3.5M16 6h3a2 2 0 0 1-2 3.5M12 13v4M9 20h6M10.5 17h3" />
     </>
   ),
   lamp: (

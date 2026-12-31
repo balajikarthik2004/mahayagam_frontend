@@ -58,6 +58,12 @@ export const PROGRAMME: ProgrammeEvent[] = [
     icon: 'music',
   },
   {
+    time: 'Time TBC',
+    title: 'Award ceremony',
+    text: 'Honouring the winners of The OMG Spiritual Superstar Awards.',
+    icon: 'trophy',
+  },
+  {
     time: '5:00 AM',
     title: 'Vedic chanting, Mangal Aarti and Ganga Aarti',
     text: 'The night ends with chanting and the offering of lamps before sunrise.',

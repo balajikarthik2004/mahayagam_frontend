@@ -1,10 +1,36 @@
-import { SPEAKERS } from '@/data/speakers'
+import { SPEAKERS, type Speaker } from '@/data/speakers'
 import { asset } from '@/lib/asset'
+import { cn } from '@/lib/cn'
 import { SpeakerPhoto } from './SpeakerPhoto'
 
-const TRIOS = [SPEAKERS.slice(0, 3), SPEAKERS.slice(3, 6)]
+const GROUPS = [SPEAKERS.slice(0, 3), SPEAKERS.slice(3)]
 
-/** The speakers in a temple courtyard at night: it holds still while three, then the other three, are there. */
+/** One speaker. The words about them open when the card is pointed at, focused or tapped. */
+function SpeakerCard({ speaker }: { speaker: Speaker }) {
+  return (
+    <li
+      className={cn('who', speaker.fullPhoto && 'full-photo')}
+      tabIndex={0}
+      data-i={speaker.initials}
+    >
+      <span className="who-sheen" aria-hidden="true" />
+      {speaker.badge && <span className="who-badge">{speaker.badge}</span>}
+      <SpeakerPhoto speaker={speaker} />
+      <div className="who-info">
+        <b>{speaker.name}</b>
+        <em className="who-role">{speaker.role}</em>
+        <div className="who-more">
+          <div>
+            <span className="who-line" aria-hidden="true" />
+            <small>{speaker.bio}</small>
+          </div>
+        </div>
+      </div>
+    </li>
+  )
+}
+
+/** The speakers in a temple courtyard at night: it holds still while the first three, then the other four, are there. */
 export function SpeakerStage() {
   return (
     <section className="meet" id="meet" aria-labelledby="meet-h">
@@ -23,16 +49,19 @@ export function SpeakerStage() {
           />
         </picture>
         <div className="s3">
-          <h2 id="meet-h">Meet them on stage</h2>
+          <p className="meet-kicker">Featured Guests &amp; Speakers</p>
+          <h2 id="meet-h">
+            Meet them <em>on stage.</em>
+          </h2>
+          <div className="meet-dots" aria-hidden="true">
+            <i className="on" />
+            <i />
+          </div>
           <div className="trios">
-            {TRIOS.map((trio) => (
-              <ul key={trio[0].name} className="trio">
-                {trio.map((speaker) => (
-                  <li key={speaker.name} className="who" data-i={speaker.initials}>
-                    <SpeakerPhoto speaker={speaker} />
-                    <b>{speaker.name}</b>
-                    <small>{speaker.role}</small>
-                  </li>
+            {GROUPS.map((group) => (
+              <ul key={group[0].name} className={cn('trio', group.length === 4 && 'four')}>
+                {group.map((speaker) => (
+                  <SpeakerCard key={speaker.name} speaker={speaker} />
                 ))}
               </ul>
             ))}
